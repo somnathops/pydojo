@@ -1,0 +1,48 @@
+# import random
+# import time
+
+# MIN_TICKET = 10
+# MAX_TICKET = 100
+
+# def lottery_game(user_name: str, user_ticket_id: int) -> str:
+#     generated_ticket_id = random.randrange(MIN_TICKET, MAX_TICKET)
+#     if user_ticket_id == generated_ticket_id:
+#         return f"Congratulations {user_name}, you won 1cr rupees."
+#     else:
+#         return f"Sorry {user_name}! The winning number was {generated_ticket_id}, better luck next time."
+
+# if __name__ == '__main__':
+#     name = input("Hey! What's your name? ").strip().title()
+#     while not name.replace(" ", "").isalpha():
+#         print("Please enter a valid name (letters only).")
+#         name = input("Hey! What's your name? ").strip().title()
+
+#     while True:
+#         user_ticket = input(f"Pick a number between {MIN_TICKET} - {MAX_TICKET-1}: ")
+#         while (not user_ticket.isdigit() or int(user_ticket) < MIN_TICKET or int(user_ticket) > MAX_TICKET - 1):
+#             print(f"Sorry ticket number is not valid, it should be in between {MIN_TICKET} - {MAX_TICKET-1}")
+#             user_ticket = input(f"Pick a number between {MIN_TICKET} - {MAX_TICKET-1}: ")
+            
+#         user_ticket = int(user_ticket)
+#         print(f"Ticket id {user_ticket} is valid, wait for the result")
+#         print("Loading...")
+#         time.sleep(5)
+#         result = lottery_game(name, user_ticket)
+#         print(result)
+
+#         user_option = input("You wanted to play again(y/n): ").strip().lower()
+#         while user_option not in ("y", "yes", "n", "no"):
+#             print("Please try y or n")
+#             user_option = input("You wanted to play again(y/n): ").strip().lower()
+#         if user_option in ("n", "no"):
+#             break
+
+#     print(f"Thanks for playing the game {name}")
+
+lines = ("Thanks for playing the game",)
+print("=" * 40)                      
+for line in lines:
+    print(line.center(40))
+print("=" * 40)                      
+     
+            
