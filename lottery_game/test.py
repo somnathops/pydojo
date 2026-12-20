@@ -39,10 +39,7 @@
 
 #     print(f"Thanks for playing the game {name}")
 
-lines = ("Thanks for playing the game",)
-print("=" * 40)                      
-for line in lines:
-    print(line.center(40))
-print("=" * 40)                      
+for i, j in range(10):
+    print(i, j)                    
      
             
