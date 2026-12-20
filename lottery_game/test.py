@@ -37,9 +37,6 @@
 #         if user_option in ("n", "no"):
 #             break
 
-#     print(f"Thanks for playing the game {name}")
-
-for i, j in range(10):
-    print(i, j)                    
+#     print(f"Thanks for playing the game {name}")                   
      
             
