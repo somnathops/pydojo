@@ -101,7 +101,7 @@ def ask_play_again() -> bool:
 def print_summary(results: list) -> None:
     print_banner("😎 GAME SUMMARY 😎")
     for result in results:
-        print(result)
+        print(f"Round {result['round']} : Ticket Numbers: {result['tickets']} | Winner: {result['winner']} | {result['result']}")
     print(f"Rounds played: {len(results)}")
     print("=" * WIDTH)
 
@@ -141,7 +141,16 @@ def main() -> None:
             print(f"Sorry {user_name}, the winning number is {winner_ticket_id}. Better luck next time!!")
             outcome = "LOST"
         print(f"{user_name} has {user_balence} coins left.")
-        results.append(f"Round {round_number} : Ticket Numbers: {format_tickets(user_tickets)} | Winner: {winner_ticket_id} | {outcome}")
+
+
+        results.append({
+            "round" : round_number, 
+            "tickets": format_tickets(user_tickets), 
+            "winner": winner_ticket_id, 
+            "result": outcome
+            })
+
+
         if has_enough_coins(user_balence):
             if not ask_play_again():
                 break
