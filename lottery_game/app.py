@@ -98,11 +98,12 @@ def ask_play_again() -> bool:
     return user_option in ('y', 'yes')
 
 
-def print_summary(results: list) -> None:
+def print_summary(results: list, won: int, loss: int ) -> None:
     print_banner("😎 GAME SUMMARY 😎")
     for result in results:
         print(f"Round {result['round']} : Ticket Numbers: {result['tickets']} | Winner: {result['winner']} | {result['result']}")
     print(f"Rounds played: {len(results)}")
+    print(f"Won: {won} | Lost: {loss}")
     print("=" * WIDTH)
 
 
@@ -121,7 +122,9 @@ def main() -> None:
     user_balence = STARTING_BALANCE
     round_number = 0
     out_of_coins = False
-    results = []                                                           
+    results = []
+    win_counter = 0
+    loss_counter = 0                                                          
     while True:
         if not has_enough_coins(user_balence):
             out_of_coins = True
@@ -137,9 +140,11 @@ def main() -> None:
             print(f"🎉 Congratulations {user_name}, you have won {PRIZE_COINS} coins! 🎉")
             user_balence = add_prize(user_balence)
             outcome = "WON"
+            win_counter += 1
         else:
             print(f"Sorry {user_name}, the winning number is {winner_ticket_id}. Better luck next time!!")
             outcome = "LOST"
+            loss_counter += + 1
         print(f"{user_name} has {user_balence} coins left.")
 
 
@@ -155,7 +160,7 @@ def main() -> None:
             if not ask_play_again():
                 break
 
-    print_summary(results)
+    print_summary(results, win_counter, loss_counter)
     
     if out_of_coins:
         print_banner(f"You're out of coins, {user_name}! 💸",
