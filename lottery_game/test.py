@@ -1,8 +1,8 @@
 # import random
 # import time
 
-# MIN_TICKET = 10
-# MAX_TICKET = 100
+MIN_TICKET = 10
+MAX_TICKET = 100
 
 # def lottery_game(user_name: str, user_ticket_id: int) -> str:
 #     generated_ticket_id = random.randrange(MIN_TICKET, MAX_TICKET)
@@ -39,4 +39,31 @@
 
 #     print(f"Thanks for playing the game {name}")                   
      
-            
+def ordinal(n: int) -> str:
+    if n == 1 :
+        return "1st"
+    elif n == 2:
+        return "2nd"
+    elif n == 3:
+        return "3rd"
+    else:
+        return f"{n}th" 
+
+
+def get_tickets(name:str, count:int) -> set:
+    tickets = set()
+    for i in range(1, count+1):
+        ticket = input(f"🎟️ Enter your {ordinal(i)} ticket between ({MIN_TICKET}-{MAX_TICKET-1}): ")
+        while True:
+            if not ticket.isdigit():
+                ticket = input(f"⚠️ Numbers only, pick your {ordinal(i)} number from {MIN_TICKET} to {MAX_TICKET-1}: ")
+            elif int(ticket) < MIN_TICKET or int(ticket) > MAX_TICKET - 1 :
+                ticket = input(f"⚠️ {ticket} is outside the range. Pick your {ordinal(i)} number from {MIN_TICKET} to {MAX_TICKET-1}: ")
+            elif int(ticket) in tickets:
+                ticket = input(f"⚠️ You already picked {ticket}. Choose a different number between ({MIN_TICKET}-{MAX_TICKET-1}): ")
+            else:
+                break
+        tickets.add(int(ticket))
+    return tickets
+
+print(get_tickets("Akash", 3))
