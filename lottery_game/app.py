@@ -1,6 +1,7 @@
 import random
 import time
 import json
+from pathlib import Path
 
 MIN_TICKET = 10
 MAX_TICKET = 100
@@ -98,10 +99,14 @@ def ask_play_again() -> bool:
     return answer in ("y", "yes")
 
 
-def print_summary(rounds: list, wins: int, losses: int) -> None:
+def print_summary(rounds: list) -> None:                      # 1. remove wins and losses
     print_banner("😎 GAME SUMMARY 😎")
+    wins = 0                                                   # 2. start a counter
     for game_round in rounds:
         print(f"Round {game_round['round']} : Ticket Numbers: {game_round['tickets']} | Winner: {game_round['winner']} | {game_round['result']}")
+        if game_round['result'] == "WON":                      # 3. count while looping
+            wins += 1
+    losses = len(rounds) - wins                                #    losses = the rest
     print(f"Rounds played: {len(rounds)}")
     print(f"Won: {wins} | Lost: {losses}")
     print("=" * WIDTH)
@@ -125,15 +130,30 @@ def save_game(name: str, balance: int, rounds: list) -> None:
         json.dump(game_data, file, indent=2)
 
 
+def load_game() -> dict:
+    with open("results.json", "r") as file:
+        data = json.load(file)
+    return data
+
+
 def main() -> None:
-    print_banner("🎰  WELCOME TO LUCKY DRAW  🎰")
-    player_name = get_player_name()
-    balance = STARTING_BALANCE
-    round_number = 0
     out_of_coins = False
-    round_history = []
-    wins = 0
-    losses = 0
+    if Path("results.json").exists():
+        data = load_game()
+        player_name = data["player"]
+        balance = data["balance"]
+        print_banner(f"Welcome to the game again {player_name}! 👋")
+        if balance == 0:
+            balance = STARTING_BALANCE
+            print("You were out of coins, here are 500 fresh ones! 🪙")
+        round_history = data["rounds"]
+        round_number = len(data["rounds"])
+    else:    
+        print_banner("🎰  WELCOME TO LUCKY DRAW  🎰")
+        player_name = get_player_name()
+        balance = STARTING_BALANCE
+        round_number = 0
+        round_history = []
     while True:
         if not has_enough_coins(balance):
             out_of_coins = True
@@ -149,11 +169,9 @@ def main() -> None:
             print(f"🎉 Congratulations {player_name}, you have won {PRIZE_COINS} coins! 🎉")
             balance = add_prize(balance)
             outcome = "WON"
-            wins += 1
         else:
             print(f"Sorry {player_name}, the winning number is {winning_ticket}. Better luck next time!")
             outcome = "LOST"
-            losses += 1
         print(f"{player_name} has {balance} coins left.")
 
         round_history.append({
@@ -168,7 +186,7 @@ def main() -> None:
                 break
 
     save_game(player_name, balance, round_history)
-    print_summary(round_history, wins, losses)
+    print_summary(round_history)
 
     if out_of_coins:
         print_banner(f"You're out of coins, {player_name}! 💸",
