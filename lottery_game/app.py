@@ -99,14 +99,14 @@ def ask_play_again() -> bool:
     return answer in ("y", "yes")
 
 
-def print_summary(rounds: list) -> None:                      # 1. remove wins and losses
+def print_summary(rounds: list) -> None:
     print_banner("😎 GAME SUMMARY 😎")
-    wins = 0                                                   # 2. start a counter
+    wins = 0
     for game_round in rounds:
         print(f"Round {game_round['round']} : Ticket Numbers: {game_round['tickets']} | Winner: {game_round['winner']} | {game_round['result']}")
-        if game_round['result'] == "WON":                      # 3. count while looping
+        if game_round["result"] == "WON":
             wins += 1
-    losses = len(rounds) - wins                                #    losses = the rest
+    losses = len(rounds) - wins
     print(f"Rounds played: {len(rounds)}")
     print(f"Won: {wins} | Lost: {losses}")
     print("=" * WIDTH)
@@ -126,34 +126,37 @@ def save_game(name: str, balance: int, rounds: list) -> None:
         "balance": balance,
         "rounds": rounds
     }
-    with open("results.json", "w") as file:
+    with open(f"{name.lower()}.json", "w") as file:
         json.dump(game_data, file, indent=2)
 
 
-def load_game() -> dict:
-    with open("results.json", "r") as file:
-        data = json.load(file)
-    return data
+def load_game(name: str) -> dict:
+    with open(f"{name.lower()}.json", "r") as file:
+        game_data = json.load(file)
+    return game_data
 
 
 def main() -> None:
+    print_banner("🎰  WELCOME TO LUCKY DRAW  🎰")
     out_of_coins = False
-    if Path("results.json").exists():
-        data = load_game()
-        player_name = data["player"]
-        balance = data["balance"]
-        print_banner(f"Welcome to the game again {player_name}! 👋")
+    player_name = get_player_name()
+
+    if Path(f"{player_name.lower()}.json").exists():
+        game_data = load_game(player_name)
+        balance = game_data["balance"]
+        round_history = game_data["rounds"]
+        round_number = len(round_history)
+        print(f"Welcome back, {player_name}! 👋")
         if balance == 0:
             balance = STARTING_BALANCE
-            print("You were out of coins, here are 500 fresh ones! 🪙")
-        round_history = data["rounds"]
-        round_number = len(data["rounds"])
-    else:    
-        print_banner("🎰  WELCOME TO LUCKY DRAW  🎰")
-        player_name = get_player_name()
+            print(f"You were out of coins, so here are {STARTING_BALANCE} fresh ones! 🪙")
+        print(f"You have {balance} coins.")
+    else:
         balance = STARTING_BALANCE
-        round_number = 0
         round_history = []
+        round_number = 0
+        print(f"Welcome, {player_name}! You start with {balance} coins.")
+
     while True:
         if not has_enough_coins(balance):
             out_of_coins = True
